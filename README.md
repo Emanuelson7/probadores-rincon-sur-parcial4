@@ -8,7 +8,7 @@ cree el administrador) vea en tiempo real qué probadores están libres u ocupad
 y cuántos clientes esperan, con alertas cuando un probador supera el tiempo límite.
 
 **Integrantes:** emanuel moyano , felipe cartes.
-**Equipo / Sección:** _(completar)_
+**Equipo / Sección:** aplicaciones moviles.
 
 ## Funcionalidades
 - **Inicio de sesión solo con cuenta de la app** (administrador o asistente), con formularios validados:
