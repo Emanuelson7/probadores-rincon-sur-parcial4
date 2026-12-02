@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS usuarios (
+    id        BIGINT       NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    nombre    VARCHAR(255) NOT NULL,
+    rut       VARCHAR(20)  NOT NULL DEFAULT '',
+    correo    VARCHAR(150) NOT NULL UNIQUE,
+    cargo     VARCHAR(100) NOT NULL DEFAULT '',
+    rol       VARCHAR(20)  NOT NULL DEFAULT 'PERSONAL',
+    tiendaId  INT          NOT NULL DEFAULT 0,
+    claveHash VARCHAR(100) NOT NULL
+);
