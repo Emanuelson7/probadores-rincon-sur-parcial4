@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tema "de sistema" para la ventana. El tema visual real lo define Compose (ui/theme/Theme.kt).
+         Aquí solo pintamos la ventana y la barra de estado con el mismo gris-azulado del diseño
+         (#F4F5FA) y con íconos oscuros, para que no se vea una franja de otro color arriba. -->
+    <style name="Theme.Probadores" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#FFF4F5FA</item>
+        <item name="android:statusBarColor">#FFF4F5FA</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

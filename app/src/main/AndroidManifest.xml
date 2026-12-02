@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- RECURSO NATIVO 1: cámara (permiso "peligroso": se pide en tiempo de ejecución). -->
+    <uses-permission android:name="android.permission.CAMERA" />
+    <!-- RECURSO NATIVO 2: notificaciones (desde Android 13 también se pide en ejecución). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!-- required=false: la app también se instala en dispositivos sin cámara. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- Internet: la app consume la API REST de los microservicios (ver data/remote). -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application
+        android:name=".ProbadoresApp"
+        android:allowBackup="false"
+        android:usesCleartextTraffic="true"
+        android:label="@string/app_name"
+        android:theme="@style/Theme.Probadores">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>
