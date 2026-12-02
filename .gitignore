@@ -1,0 +1,21 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/app/build/
+/captures
+.externalNativeBuild
+.cxx
+
+# Backend (Spring Boot + MySQL)
+backend/**/target/
+backend/**/*.db
+backend/**/*.db-journal
+
+# La pauta del Parcial 4 pide subir la llave y el APK firmado al repositorio
+!*.jks
+!app/keystore/
+!app/release/
+!*.apk
