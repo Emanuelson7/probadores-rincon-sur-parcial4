@@ -7,8 +7,8 @@ App Android para que el personal de **Rincón Sur** (tiendas Jumbo Chicureo, Cos
 cree el administrador) vea en tiempo real qué probadores están libres u ocupados, cuánto tiempo llevan ocupados
 y cuántos clientes esperan, con alertas cuando un probador supera el tiempo límite.
 
-**Integrantes:** _(escribir nombre y apellido de ambos estudiantes)_
-**Equipo / Sección:** _(completar)_
+**Integrantes:** emanuel moyano , felipe cartes.
+**Equipo / Sección:** aplicaciones moviles.
 
 ## Funcionalidades
 - **Inicio de sesión solo con cuenta de la app** (administrador o asistente), con formularios validados:
