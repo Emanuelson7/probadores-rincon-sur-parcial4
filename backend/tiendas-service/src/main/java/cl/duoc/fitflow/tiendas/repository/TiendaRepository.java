@@ -1,3 +1,4 @@
+
 package cl.duoc.fitflow.tiendas.repository;
 
 import cl.duoc.fitflow.tiendas.model.Probador;
@@ -8,29 +9,54 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Contrato de acceso a datos. El servicio depende de esta interfaz, no de MySQL:
- * así en las pruebas unitarias se reemplaza por un "mock".
+ * Contrato de acceso a datos.
+ * El servicio depende de esta interfaz, no directamente de MySQL.
  */
 public interface TiendaRepository {
-    // --- tiendas ---
+
+    // ---------------- TIENDAS ----------------
+
     List<TiendaResumen> listarResumen();
+
     Optional<Tienda> buscarTienda(long id);
+
     Optional<Tienda> buscarTiendaPorNombre(String nombre);
+
     long crearTienda(String nombre);
+
+    void actualizarTienda(long id, String nombre);
+
+    void eliminarTienda(long id);
+
     long contarTiendas();
 
-    // --- probadores ---
+
+    // ---------------- PROBADORES ----------------
+
     List<Probador> listarProbadores(long tiendaId);
+
     Optional<Probador> buscarProbador(long id);
+
     Probador insertarProbador(long tiendaId, int numero);
-    /** Mayor número de probador de la tienda (0 si no tiene ninguno). */
+
+    /**
+     * Devuelve el mayor número de probador de una tienda.
+     * Retorna 0 si no tiene ninguno.
+     */
     int maxNumero(long tiendaId);
+
     void actualizarProbador(Probador probador);
+
     void eliminarProbador(long id);
 
-    // --- configuración y fila (una por tienda) ---
+
+    // ---------------- CONFIGURACIÓN Y FILA ----------------
+
     int tiempoLimite(long tiendaId);
+
     void guardarTiempoLimite(long tiendaId, int minutos);
+
     int clientesEsperando(long tiendaId);
+
     void guardarFila(long tiendaId, int clientes);
 }

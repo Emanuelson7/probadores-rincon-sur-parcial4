@@ -1,12 +1,8 @@
+
 package com.duoc.probadores.data.remote
 
-/*
- * DTO (Data Transfer Object) = clases que representan el JSON que viaja por la API REST.
- * Los nombres de los campos son los mismos que usa el backend Spring Boot: Gson los convierte solo.
- * Son distintos de las entidades de Room (model/Entidades.kt), que representan las tablas locales.
- */
+// ---------- AUTH SERVICE ----------
 
-// ---------- auth-service ----------
 data class LoginDto(val correo: String, val clave: String)
 
 data class RegistroDto(
@@ -21,7 +17,6 @@ data class RegistroDto(
 
 data class CambiarTiendaDto(val tiendaId: Int)
 
-/** Usuario que devuelve el servidor: nunca incluye la clave ni su hash. */
 data class UsuarioDto(
     val id: Int,
     val nombre: String,
@@ -32,10 +27,28 @@ data class UsuarioDto(
     val tiendaId: Int
 )
 
-// ---------- tiendas-service ----------
-data class TiendaResumenDto(val id: Int, val nombre: String, val total: Int, val fueraServicio: Int)
+// ---------- TIENDAS SERVICE ----------
 
-data class CrearTiendaDto(val nombre: String, val cantidadProbadores: Int)
+data class TiendaResumenDto(
+    val id: Int,
+    val nombre: String,
+    val total: Int,
+    val fueraServicio: Int
+)
+
+data class TiendaDto(
+    val id: Long,
+    val nombre: String
+)
+
+data class CrearTiendaDto(
+    val nombre: String,
+    val cantidadProbadores: Int
+)
+
+data class ActualizarTiendaDto(
+    val nombre: String
+)
 
 data class ProbadorDto(
     val id: Int,
@@ -54,5 +67,4 @@ data class ConfigDto(val tiempoLimiteMin: Int)
 data class FilaDto(val clientesEsperando: Int)
 data class FilaDeltaDto(val delta: Int)
 
-/** Respuesta simple {"mensaje": "..."}: confirmaciones y errores del servidor. */
 data class MensajeDto(val mensaje: String)

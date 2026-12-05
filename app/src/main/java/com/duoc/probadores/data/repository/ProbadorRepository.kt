@@ -1,3 +1,4 @@
+
 package com.duoc.probadores.data.repository
 
 import com.duoc.probadores.model.ConfiguracionEntity
@@ -16,14 +17,22 @@ import kotlinx.coroutines.flow.Flow
  * implementación de esta interfaz: ViewModels y pantallas no cambian.
  */
 interface ProbadorRepository {
+
     // --- Tiendas ---
     fun observarTiendas(): Flow<List<TiendaEntity>>
     fun observarResumenTiendas(): Flow<List<ResumenTienda>>
     fun observarTienda(id: Int): Flow<TiendaEntity?>
-    /** Crea una tienda con [cantidadProbadores] probadores. false si ya existe una con ese nombre. */
+
+    /** Crea una tienda con cantidadProbadores probadores. */
     suspend fun crearTienda(nombre: String, cantidadProbadores: Int): Boolean
 
-    // --- Lectura de probadores (Flows que se actualizan solos) ---
+    /** Modifica el nombre de una tienda. */
+    suspend fun actualizarTienda(id: Int, nombre: String): Boolean
+
+    /** Elimina una tienda. */
+    suspend fun eliminarTienda(id: Int): Boolean
+
+    // --- Lectura de probadores ---
     fun observarProbadores(tiendaId: Int): Flow<List<ProbadorEntity>>
     fun observarProbador(id: Int): Flow<ProbadorEntity?>
     fun observarConfiguracion(tiendaId: Int): Flow<ConfiguracionEntity>
@@ -38,30 +47,36 @@ interface ProbadorRepository {
 
     // --- Acciones del administrador ---
     suspend fun agregarProbador(tiendaId: Int)
-    /** false si el probador está ocupado (primero hay que liberarlo). */
     suspend fun eliminarProbador(id: Int): Boolean
-    /** false si se intenta dejar fuera de servicio un probador que está ocupado. */
-    suspend fun cambiarEstadoServicio(id: Int, estado: EstadoServicio, motivo: String): Boolean
+    suspend fun cambiarEstadoServicio(
+        id: Int,
+        estado: EstadoServicio,
+        motivo: String
+    ): Boolean
 
-    // --- Configuración y fila de espera (una por tienda) ---
+    // --- Configuración y fila de espera ---
     suspend fun guardarTiempoLimite(tiendaId: Int, minutos: Int)
     suspend fun cambiarFila(tiendaId: Int, delta: Int)
 
     // --- Usuarios ---
     suspend fun registrar(
-        nombre: String, rut: String, correo: String, cargo: String, clave: String,
-        aceptaTerminos: Boolean, rol: String, tiendaId: Int
+        nombre: String,
+        rut: String,
+        correo: String,
+        cargo: String,
+        clave: String,
+        aceptaTerminos: Boolean,
+        rol: String,
+        tiendaId: Int
     ): Boolean
+
     suspend fun iniciarSesion(correo: String, clave: String): UsuarioEntity?
-    /** Recuerda la última tienda donde trabajó el asistente: la próxima vez que entre, parte ahí. */
     suspend fun guardarTiendaDeTrabajo(usuarioId: Int, tiendaId: Int)
 
-    // --- Sincronización con el servidor (Retrofit) ---
-    /** Descarga tiendas, probadores, configuración y filas desde el servidor y actualiza Room. false si no hay conexión. */
+    // --- Sincronización con el servidor ---
     suspend fun sincronizarTodo(): Boolean
-    /** Igual que [sincronizarTodo] pero solo para una tienda (el panel lo repite cada pocos segundos). */
     suspend fun sincronizarTienda(tiendaId: Int): Boolean
 
-    /** Carga datos ficticios la primera vez que se abre la app (sirve para trabajar sin servidor). */
+    // --- Datos de ejemplo ---
     suspend fun sembrarDatosSiVacio()
 }
